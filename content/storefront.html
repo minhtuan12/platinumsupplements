@@ -1,0 +1,826 @@
+
+
+  <!-- ==================== 1. THANH ĐIỀU HƯỚNG (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- LOGO: "Platinum" đậm chính + "supplements" kích thước xấp xỉ 2:3 của "Platinum" -->
+      <a href="#top" class="group flex items-center gap-2.5 focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/20 transition-transform duration-200 group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="dumbbell" aria-hidden="true" class="lucide lucide-dumbbell h-5 w-5 stroke-[2.3]"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"></path><path d="m2.5 21.5 1.4-1.4"></path><path d="m20.1 3.9 1.4-1.4"></path><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"></path><path d="m9.6 14.4 4.8-4.8"></path></svg>
+        </div>
+        <div class="flex items-baseline leading-none select-none">
+          <!-- Chữ Platinum lớn chính -->
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-white">Platinum</span>
+          <!-- Chữ supplements kích thước ~2:3 so với Platinum (24px -> 16px / 20px -> 13.5px) -->
+          <span class="ml-1.5 text-[13.5px] sm:text-[16px] font-semibold tracking-tight text-orange-500">supplements</span>
+        </div>
+      </a>
+
+      <!-- Liên kết điều hướng chính -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#san-pham" class="transition-colors hover:text-orange-400">Sản phẩm</a>
+        <a href="#uu-dai" class="transition-colors hover:text-orange-400">Ưu đãi</a>
+        <a href="#lien-he" class="transition-colors hover:text-orange-400">Liên hệ</a>
+      </nav>
+
+      <!-- Khu vực nút Đăng nhập / Tài khoản & Giỏ hàng -->
+      <div class="flex items-center gap-2.5">
+        <div id="authHeaderBadge" class="sm:flex items-center gap-2"></div>
+
+        <button id="headerRegisterBtn" onclick="openAuthModal('register')" class="items-center gap-1.5 rounded-xl border border-orange-500/40 bg-orange-500/10 px-3 py-2 text-xs sm:text-sm font-semibold text-orange-300 transition hover:bg-orange-500/20 hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-plus" aria-hidden="true" class="lucide lucide-user-plus h-4 w-4 text-orange-400"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg>
+          <span>Đăng ký</span>
+        </button>
+
+        <button onclick="handleHeaderAuthClick()" class="flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800/80">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user" aria-hidden="true" class="lucide lucide-user h-4 w-4 text-orange-400"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span id="loginBtnLabel">Đăng xuất</span>
+        </button>
+
+        <button onclick="openCartModal()" class="relative flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#18181b] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:border-orange-500/50 hover:bg-zinc-800">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" aria-hidden="true" class="lucide lucide-shopping-bag h-4 w-4 text-orange-500"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+          <span>Giỏ hàng</span>
+          <span id="cartCountBadge" class="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-orange-500 px-1.5 text-[11px] font-bold text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-zinc-900 bg-[#09090b]">
+    <div class="pointer-events-none absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1800&amp;q=80" onerror="this.src='https://placehold.co/1800x900/111114/f97316?text=Platinum+Supplements'" alt="Platinum Supplements Gym Hero" class="h-full w-full object-cover object-center opacity-30 mix-blend-luminosity">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/85 to-[#09090b]/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-[#09090b]/60"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="max-w-2xl">
+        <div id="heroPromoBadge" class="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-orange-300 backdrop-blur-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap h-4 w-4 text-orange-400 fill-orange-400"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>
+        <span>Nhập mã Shop <strong>KHAITRUONG</strong> - giảm 30%</span>
+      </div>
+
+        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+          Nâng tầm <span class="text-orange-500">vóc dáng</span> của bạn
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-300">
+          Supplement chính hãng 100% - Whey, Mass, Creatine, Pre-Workout tại <strong>Platinumsupplements.asia</strong>.
+          Giao hàng toàn quốc, kiểm tra hàng trước khi thanh toán.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <button onclick="openBuyNowModal()" class="btn-ember-glow inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white transition hover:from-orange-400 hover:to-orange-600 active:scale-[0.99]">
+            <span>Mua ngay</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+
+          <button onclick="openCartModal()" class="inline-flex items-center gap-2 rounded-xl border border-zinc-700/90 bg-[#18181b]/90 px-6 py-3.5 text-sm sm:text-base font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+            <span>Xem giỏ hàng</span>
+          </button>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-zinc-300">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check h-4 w-4 text-orange-500"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>Chính hãng, hiệu lực hóa đơn</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="truck" aria-hidden="true" class="lucide lucide-truck h-4 w-4 text-orange-500"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+            <span>Giao hàng nhanh nội thành 4h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. DẢI 4 THẺ CAM KẾT TRUST STRIP ==================== -->
+  <section class="mx-auto max-w-7xl px-4 pt-10 pb-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package-check" aria-hidden="true" class="lucide lucide-package-check h-5 w-5"><path d="M12 22V12"></path><path d="m16 17 2 2 4-4"></path><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"></path><path d="M3.29 7 12 12l8.71-5"></path><path d="m7.5 4.27 8.997 5.148"></path></svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Cam kết chính hãng</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          100% sản phẩm nhập khẩu, đủ tem nhãn, hóa đơn điện tử và đối soát minh bạch.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap h-5 w-5"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Giao hàng nhanh nội thành 4h</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Giao nhanh 4h nội thành, tỉnh khác 2-4 ngày. Hỗ trợ QR ngân hàng, thẻ &amp; PayPal.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-percent" aria-hidden="true" class="lucide lucide-badge-percent h-5 w-5"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Giá tốt mỗi ngày</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Ưu đãi mã giảm giá theo % hoặc số tiền trực tiếp, cập nhật tỷ giá USD tự động mỗi 60s.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800/90 bg-[#111114] p-5 transition hover:border-zinc-700">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="headphones" aria-hidden="true" class="lucide lucide-headphones h-5 w-5"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
+        <h3 class="text-sm font-bold text-white">Tư vấn 1-1</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Đội ngũ quản trị &amp; hỗ trợ Platinum Supplements tư vấn liều dùng chuẩn mục tiêu tập luyện.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SẢN PHẨM NỔI BẬT & BỘ LỌC ==================== -->
+  <section id="san-pham" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Sản phẩm nổi bật</h2>
+        <p class="mt-1 text-sm text-zinc-400">Chọn đúng supplement cho mục tiêu của bạn — sắp xếp tự động từ giá thấp đến cao.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs text-zinc-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-down" aria-hidden="true" class="lucide lucide-arrow-up-down h-3.5 w-3.5 text-orange-500"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>
+          <label for="sortPriceSelect" class="font-medium text-zinc-400">Sắp xếp:</label>
+          <select id="sortPriceSelect" onchange="renderProducts()" class="bg-transparent font-semibold text-white focus:outline-none">
+            <option value="asc" class="bg-zinc-900" selected="">Giá: Thấp đến cao</option>
+            <option value="desc" class="bg-zinc-900">Giá: Cao đến thấp</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#141418] px-3 py-2 text-xs">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-zinc-400">USD/PayPal:</span>
+          <span id="liveRateText" class="font-bold text-orange-400">26.076đ</span>
+          <span id="rateCountdownBadge" class="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">56s</span>
+          <button onclick="refreshExchangeRate(true)" title="Cập nhật tỷ giá ngay" class="text-zinc-400 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw h-3.5 w-3.5"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="categoryFilterBar" class="mt-6 flex flex-wrap items-center gap-2">
+            <button onclick="selectCategory('Tất cả')" class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition bg-orange-500 text-white shadow-md shadow-orange-500/25">
+              Tất cả
+            </button>
+          
+            <button onclick="selectCategory('Whey Protein')" class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition border border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-700 hover:text-white">
+              Whey Protein
+            </button>
+          
+            <button onclick="selectCategory('Creatine')" class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition border border-zinc-800 bg-[#141418] text-zinc-300 hover:border-zinc-700 hover:text-white">
+              Creatine
+            </button>
+          </div>
+
+    <div id="productGrid" class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <article id="card-prod-1797230589763" data-selected-variant="v-1797230589763" data-selected-flavor="flv-1797230589763" data-img-index="0" class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111114] transition duration-200 hover:-translate-y-0.5 hover:border-orange-500/50">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#18181b]">
+                  <img id="prodMainImg-prod-1797230589763" src="/assets/792233df7db60ffc98bc.jpg" onerror="this.src='https://placehold.co/600x450/18181b/f97316?text=Platinum+Supplement'" alt="Protein Shaker" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                  
+                  
+                  <button onclick="openProductEditorModal('prod-1797230589763')" class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-orange-500/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-semibold text-orange-300 hover:bg-orange-500 hover:text-white transition">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil h-3 w-3"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                          <span>Chỉnh Sửa Sản Phẩm</span>
+                        </button>
+                </div>
+
+                
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-400">
+                    <span>PLATINUM</span>
+                    <span class="text-zinc-500">Whey Protein</span>
+                  </div>
+
+                  <h3 class="mt-1 text-base font-bold text-white line-clamp-1">Protein Shaker</h3>
+
+                  <div class="mt-1.5 flex items-center gap-2 text-xs text-zinc-400">
+                    <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star h-3.5 w-3.5 fill-amber-400 text-amber-400"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg>
+                      4.9
+                    </span>
+                    <span>•</span>
+                    <span id="variantLabel-prod-1797230589763" class="truncate">700ml • Đen</span>
+                  </div>
+
+                  <div class="mt-3 space-y-2.5">
+                    <div>
+                      <label for="fselect-prod-1797230589763" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn hương vị:</label>
+                      <select id="fselect-prod-1797230589763" onchange="updateCardSelection('prod-1797230589763')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="flv-1797230589763" selected="">Đen</option><option value="flv-1797230616502-5yu">Trắng</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="vselect-prod-1797230589763" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn trọng lượng / kích cỡ:</label>
+                      <select id="vselect-prod-1797230589763" onchange="updateCardSelection('prod-1797230589763')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="v-1797230589763" selected="">700ml — 130.000đ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="sellingPrice-prod-1797230589763" class="text-lg font-extrabold text-orange-500">130.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 border-t border-zinc-800/80 bg-[#141418] p-3">
+                <button onclick="addSelectedVariantToCart('prod-1797230589763')" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs font-bold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus h-3.5 w-3.5 text-orange-400"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <span>Thêm vào giỏ</span>
+                </button>
+                <button onclick="buyNowSingleProduct('prod-1797230589763')" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-2 text-xs font-bold text-white transition hover:from-orange-400 hover:to-orange-600">
+                  <span>Mua ngay</span>
+                </button>
+              </div>
+            </article>
+          
+            <article id="card-prod-isolate" data-selected-variant="v-iso-4" data-selected-flavor="flv-iso-choco" data-img-index="0" class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111114] transition duration-200 hover:-translate-y-0.5 hover:border-orange-500/50">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#18181b]">
+                  <img id="prodMainImg-prod-isolate" src="/assets/3946e38be9c757d30526.jpg" onerror="this.src='https://placehold.co/600x450/18181b/f97316?text=Platinum+Supplement'" alt="ON Micronized Creatine" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                  
+                  
+                  <button onclick="openProductEditorModal('prod-isolate')" class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-orange-500/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-semibold text-orange-300 hover:bg-orange-500 hover:text-white transition">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil h-3 w-3"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                          <span>Chỉnh Sửa Sản Phẩm</span>
+                        </button>
+                </div>
+
+                
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-400">
+                    <span>OPTINUM NUTRITION</span>
+                    <span class="text-zinc-500">Creatine</span>
+                  </div>
+
+                  <h3 class="mt-1 text-base font-bold text-white line-clamp-1">ON Micronized Creatine</h3>
+
+                  <div class="mt-1.5 flex items-center gap-2 text-xs text-zinc-400">
+                    <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star h-3.5 w-3.5 fill-amber-400 text-amber-400"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg>
+                      4.9
+                    </span>
+                    <span>•</span>
+                    <span id="variantLabel-prod-isolate" class="truncate">300g • Micronized Creatine</span>
+                  </div>
+
+                  <div class="mt-3 space-y-2.5">
+                    <div>
+                      <label for="fselect-prod-isolate" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn hương vị:</label>
+                      <select id="fselect-prod-isolate" onchange="updateCardSelection('prod-isolate')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="flv-iso-choco" selected="">Micronized Creatine</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="vselect-prod-isolate" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn trọng lượng / kích cỡ:</label>
+                      <select id="vselect-prod-isolate" onchange="updateCardSelection('prod-isolate')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="v-iso-4" selected="">300g — 690.000đ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="sellingPrice-prod-isolate" class="text-lg font-extrabold text-orange-500">690.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 border-t border-zinc-800/80 bg-[#141418] p-3">
+                <button onclick="addSelectedVariantToCart('prod-isolate')" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs font-bold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus h-3.5 w-3.5 text-orange-400"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <span>Thêm vào giỏ</span>
+                </button>
+                <button onclick="buyNowSingleProduct('prod-isolate')" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-2 text-xs font-bold text-white transition hover:from-orange-400 hover:to-orange-600">
+                  <span>Mua ngay</span>
+                </button>
+              </div>
+            </article>
+          
+            <article id="card-prod-gold" data-selected-variant="v-gold-2" data-selected-flavor="flv-gold-double" data-img-index="0" class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111114] transition duration-200 hover:-translate-y-0.5 hover:border-orange-500/50">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#18181b]">
+                  <img id="prodMainImg-prod-gold" src="/assets/af0f6e3f73c74bd95bcd.jpg" onerror="this.src='https://placehold.co/600x450/18181b/f97316?text=Platinum+Supplement'" alt="Whey Protein Gold Standard 100%" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                  <button type="button" onclick="cycleProductImage('prod-gold', -1)" title="Ảnh trước" aria-label="Xem ảnh trước" class="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-950/75 text-white backdrop-blur-sm transition hover:border-orange-500 hover:bg-orange-500">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left h-4 w-4"><path d="m15 18-6-6 6-6"></path></svg>
+                        </button>
+                        <button type="button" onclick="cycleProductImage('prod-gold', 1)" title="Xem ảnh tiếp theo" aria-label="Xem ảnh tiếp theo" class="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-950/75 text-white backdrop-blur-sm transition hover:border-orange-500 hover:bg-orange-500">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+                  <span class="absolute top-3 left-3 rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow">0</span>
+                  <button onclick="openProductEditorModal('prod-gold')" class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-orange-500/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-semibold text-orange-300 hover:bg-orange-500 hover:text-white transition">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil h-3 w-3"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                          <span>Chỉnh Sửa Sản Phẩm</span>
+                        </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto border-b border-zinc-800/80 bg-[#141418] px-3 py-2">
+                        
+                            <button type="button" onclick="previewCardCustomImage('prod-gold', '/assets/af0f6e3f73c74bd95bcd.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/af0f6e3f73c74bd95bcd.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-gold', '/assets/c7ccc3bb53bcbdb0e290.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/c7ccc3bb53bcbdb0e290.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                      </div>
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-400">
+                    <span>OPTIMUM NUTRITION</span>
+                    <span class="text-zinc-500">Whey Protein</span>
+                  </div>
+
+                  <h3 class="mt-1 text-base font-bold text-white line-clamp-1">Whey Protein Gold Standard 100%</h3>
+
+                  <div class="mt-1.5 flex items-center gap-2 text-xs text-zinc-400">
+                    <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star h-3.5 w-3.5 fill-amber-400 text-amber-400"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg>
+                      4.9
+                    </span>
+                    <span>•</span>
+                    <span id="variantLabel-prod-gold" class="truncate">2 lbs (909g) BLACK • Double Rich Chocolate</span>
+                  </div>
+
+                  <div class="mt-3 space-y-2.5">
+                    <div>
+                      <label for="fselect-prod-gold" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn hương vị:</label>
+                      <select id="fselect-prod-gold" onchange="updateCardSelection('prod-gold')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="flv-gold-double" selected="">Double Rich Chocolate</option><option value="flv-1797229956774-37u">Cookies &amp; Cream</option><option value="flv-1797229964794-6z0">Vanilla</option><option value="flv-1797229969508-vml">Strawberry</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="vselect-prod-gold" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn trọng lượng / kích cỡ:</label>
+                      <select id="vselect-prod-gold" onchange="updateCardSelection('prod-gold')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="v-gold-2" selected="">2 lbs (909g) BLACK — 1.200.000đ</option><option value="v-gold-5">5 lbs (2.27kg) WHITE — 2.800.000đ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="sellingPrice-prod-gold" class="text-lg font-extrabold text-orange-500">1.200.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 border-t border-zinc-800/80 bg-[#141418] p-3">
+                <button onclick="addSelectedVariantToCart('prod-gold')" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs font-bold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus h-3.5 w-3.5 text-orange-400"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <span>Thêm vào giỏ</span>
+                </button>
+                <button onclick="buyNowSingleProduct('prod-gold')" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-2 text-xs font-bold text-white transition hover:from-orange-400 hover:to-orange-600">
+                  <span>Mua ngay</span>
+                </button>
+              </div>
+            </article>
+          
+            <article id="card-prod-bcaa" data-selected-variant="v-bcaa-30" data-selected-flavor="flv-bcaa-fruit" data-img-index="0" class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111114] transition duration-200 hover:-translate-y-0.5 hover:border-orange-500/50">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#18181b]">
+                  <img id="prodMainImg-prod-bcaa" src="/assets/43c478be17642bf2bebd.jpg" onerror="this.src='https://placehold.co/600x450/18181b/f97316?text=Platinum+Supplement'" alt="ON Whey Protein Gold Standard" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                  <button type="button" onclick="cycleProductImage('prod-bcaa', -1)" title="Ảnh trước" aria-label="Xem ảnh trước" class="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-950/75 text-white backdrop-blur-sm transition hover:border-orange-500 hover:bg-orange-500">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left h-4 w-4"><path d="m15 18-6-6 6-6"></path></svg>
+                        </button>
+                        <button type="button" onclick="cycleProductImage('prod-bcaa', 1)" title="Xem ảnh tiếp theo" aria-label="Xem ảnh tiếp theo" class="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700/80 bg-zinc-950/75 text-white backdrop-blur-sm transition hover:border-orange-500 hover:bg-orange-500">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right h-4 w-4"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+                  <span class="absolute top-3 left-3 rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow">0</span>
+                  <button onclick="openProductEditorModal('prod-bcaa')" class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-lg border border-orange-500/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-semibold text-orange-300 hover:bg-orange-500 hover:text-white transition">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil h-3 w-3"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                          <span>Chỉnh Sửa Sản Phẩm</span>
+                        </button>
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto border-b border-zinc-800/80 bg-[#141418] px-3 py-2">
+                        
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/43c478be17642bf2bebd.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/43c478be17642bf2bebd.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/1de2c4571d5a3705e260.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/1de2c4571d5a3705e260.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/a7e3ba23ade37512c8bf.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/a7e3ba23ade37512c8bf.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/dc1a93a39a957e92d3cc.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/dc1a93a39a957e92d3cc.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/5d1cdba4793a92d0f3b9.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/5d1cdba4793a92d0f3b9.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/09c448a0bdd55b16b319.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/09c448a0bdd55b16b319.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/0d0c93564dc345abee87.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/0d0c93564dc345abee87.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/76c4ec9f511c1e047678.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/76c4ec9f511c1e047678.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                            <button type="button" onclick="previewCardCustomImage('prod-bcaa', '/assets/d2d8a69fa9acb610e3ad.jpg')" class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-zinc-700 hover:border-orange-500 focus:border-orange-500">
+                              <img src="/assets/d2d8a69fa9acb610e3ad.jpg" onerror="this.src='https://placehold.co/60x60/18181b/f97316?text=PS'" class="h-full w-full object-cover">
+                            </button>
+                          
+                      </div>
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-orange-400">
+                    <span>OPTINUM NUTRITION</span>
+                    <span class="text-zinc-500">Whey Protein</span>
+                  </div>
+
+                  <h3 class="mt-1 text-base font-bold text-white line-clamp-1">ON Whey Protein Gold Standard</h3>
+
+                  <div class="mt-1.5 flex items-center gap-2 text-xs text-zinc-400">
+                    <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star h-3.5 w-3.5 fill-amber-400 text-amber-400"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg>
+                      4.9
+                    </span>
+                    <span>•</span>
+                    <span id="variantLabel-prod-bcaa" class="truncate">2lbs (909g) • Double Chocolate</span>
+                  </div>
+
+                  <div class="mt-3 space-y-2.5">
+                    <div>
+                      <label for="fselect-prod-bcaa" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn hương vị:</label>
+                      <select id="fselect-prod-bcaa" onchange="updateCardSelection('prod-bcaa')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="flv-bcaa-fruit" selected="">Double Chocolate</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="vselect-prod-bcaa" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn trọng lượng / kích cỡ:</label>
+                      <select id="vselect-prod-bcaa" onchange="updateCardSelection('prod-bcaa')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-orange-500 focus:outline-none">
+                        <option value="v-bcaa-30" selected="">2lbs (909g) — 1.300.000đ</option><option value="v-bcaa-60">5lbs ( 2.2kg) — 2.800.000đ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="sellingPrice-prod-bcaa" class="text-lg font-extrabold text-orange-500">1.300.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 border-t border-zinc-800/80 bg-[#141418] p-3">
+                <button onclick="addSelectedVariantToCart('prod-bcaa')" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-[#18181b] px-3 py-2 text-xs font-bold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus h-3.5 w-3.5 text-orange-400"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <span>Thêm vào giỏ</span>
+                </button>
+                <button onclick="buyNowSingleProduct('prod-bcaa')" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-2 text-xs font-bold text-white transition hover:from-orange-400 hover:to-orange-600">
+                  <span>Mua ngay</span>
+                </button>
+              </div>
+            </article>
+          </div>
+  </section>
+
+  <!-- ==================== 5. BẢNG MÃ KHUYẾN MÃI & ƯU ĐÃI ==================== -->
+  <section id="uu-dai" class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ticket" aria-hidden="true" class="lucide lucide-ticket h-3.5 w-3.5"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+            Chương trình khuyến mãi
+          </span>
+          <h2 class="mt-2 text-xl sm:text-2xl font-extrabold text-white">Mã giảm giá đang áp dụng</h2>
+          <p class="text-xs sm:text-sm text-zinc-400">Áp dụng trực tiếp ở bước đầu tiên của <strong>Mua ngay</strong> hoặc <strong>Thanh toán</strong>.</p>
+        </div>
+      </div>
+
+      <div id="publicPromoList" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-lg bg-orange-500/15 border border-orange-500/40 px-2.5 py-1 font-mono text-xs font-extrabold text-orange-400">KHAITRUONG</span>
+                  <span class="text-xs font-bold text-emerald-400">Giảm 30%</span>
+                </div>
+                <p class="mt-2.5 text-[11px] font-semibold text-orange-300">Shop Coupon chính thức</p>
+                <p class="mt-1 text-xs text-zinc-400">
+                  <strong>Áp dụng cho:</strong> ON Whey Protein Gold Standard, ON Micronized Creatine, Whey Protein Gold Standard 100%
+                </p>
+              </div>
+              <button onclick="openBuyNowModal(null, 'KHAITRUONG')" class="mt-4 w-full rounded-xl border border-orange-500/40 bg-orange-500/10 py-2 text-xs font-bold text-orange-300 transition hover:bg-orange-500 hover:text-white">
+                Dùng mã ngay
+              </button>
+            </div>
+          </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ĐỘI NGŨ HỖ TRỢ, QUẢN TRỊ VIÊN & ĐỊA CHỈ ==================== -->
+  <section id="lien-he" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7 rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Đội ngũ hỗ trợ &amp; Quản trị viên</h2>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-400">Liên hệ trực tiếp các thành viên phụ trách hoặc xếp hạng thành viên Platinum.</p>
+          </div>
+          <button onclick="openContactTeamModal()" class="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition hover:bg-orange-600">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-4 w-4"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+            <span>Liên hệ đội ngũ</span>
+          </button>
+        </div>
+
+        <div id="publicMembersGrid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Chủ sở hữu</h4>
+                    <p class="text-xs text-orange-400 font-medium">Chủ sở hữu (Owner)</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold border-amber-400/50 bg-amber-500/15 text-amber-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="crown" aria-hidden="true" class="lucide lucide-crown h-3 w-3"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg>
+                    Platinum Titan
+                  </span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-400">Quản trị toàn hệ thống &amp; Thanh toán</p>
+
+                <div class="mt-3 space-y-1.5 text-xs">
+                  <a href="#lien-he" onclick="openContactTeamModal();return false;" class="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone h-3.5 w-3.5 text-emerald-400"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    <span>Liên hệ qua biểu mẫu</span>
+                  </a>
+                  <div class="flex items-center gap-1.5 text-zinc-400 truncate">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-3.5 w-3.5 shrink-0 text-zinc-500"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                    <span class="truncate">Liên hệ qua biểu mẫu</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-2.5 text-[11px] text-zinc-400">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin inline h-3 w-3 text-orange-500 mr-1"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Hải Phòng</span>
+                <span class="font-semibold text-zinc-300">980 điểm Rank</span>
+              </div>
+            </div>
+          
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Quản trị viên</h4>
+                    <p class="text-xs text-orange-400 font-medium">Quản trị viên</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold border-zinc-600 bg-zinc-800 text-zinc-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" class="lucide lucide-award h-3 w-3"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+                    Rookie Lifter
+                  </span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-400">Điều phối sản phẩm, khuyến mãi &amp; đơn hàng</p>
+
+                <div class="mt-3 space-y-1.5 text-xs">
+                  <a href="#lien-he" onclick="openContactTeamModal();return false;" class="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone h-3.5 w-3.5 text-emerald-400"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    <span>Liên hệ qua biểu mẫu</span>
+                  </a>
+                  <div class="flex items-center gap-1.5 text-zinc-400 truncate">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-3.5 w-3.5 shrink-0 text-zinc-500"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                    <span class="truncate">Liên hệ qua biểu mẫu</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-2.5 text-[11px] text-zinc-400">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin inline h-3 w-3 text-orange-500 mr-1"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Biên Hòa</span>
+                <span class="font-semibold text-zinc-300">200 điểm Rank</span>
+              </div>
+            </div>
+          
+            <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-white">Thành viên thường</h4>
+                    <p class="text-xs text-orange-400 font-medium">Thành viên thường</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold border-sky-400/50 bg-sky-500/15 text-sky-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap h-3 w-3"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>
+                    Core Striker
+                  </span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-400">Chăm sóc khách hàng &amp; phản hồi email</p>
+
+                <div class="mt-3 space-y-1.5 text-xs">
+                  <a href="#lien-he" onclick="openContactTeamModal();return false;" class="inline-flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone h-3.5 w-3.5 text-emerald-400"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+                    <span>Liên hệ qua biểu mẫu</span>
+                  </a>
+                  <div class="flex items-center gap-1.5 text-zinc-400 truncate">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-3.5 w-3.5 shrink-0 text-zinc-500"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+                    <span class="truncate">Liên hệ qua biểu mẫu</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-2.5 text-[11px] text-zinc-400">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin inline h-3 w-3 text-orange-500 mr-1"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Đà Nẵng</span>
+                <span class="font-semibold text-zinc-300">540 điểm Rank</span>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-3xl border border-zinc-800/90 bg-[#111114] p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Hệ thống địa chỉ &amp; Giao 4h</h2>
+        <p class="mt-1 text-xs sm:text-sm text-zinc-400">Trụ sở chính &amp; các điểm hỗ trợ giao nhanh nội thành 4h.</p>
+
+        <div id="publicAddressesList" class="mt-5 space-y-3.5">
+          <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-orange-400">Trụ sở chính &amp; Kho giao nhanh 4h</span>
+              <span class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Mặc định</span>
+            </div>
+            <p class="mt-1.5 text-sm font-semibold text-white">Liên hệ qua biểu mẫu</p>
+            <p class="mt-1 text-xs text-zinc-400">Thành phố: Hải Phòng • SĐT: <a href="#lien-he" onclick="openContactTeamModal();return false;" class="font-semibold text-emerald-400 hover:underline">Liên hệ qua biểu mẫu</a></p>
+          </div>
+        
+          <div class="rounded-2xl border border-zinc-800 bg-[#18181b] p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-orange-400">Cát Tường Fitness</span>
+              
+            </div>
+            <p class="mt-1.5 text-sm font-semibold text-white">Đăng nhập để xem địa chỉ</p>
+            <p class="mt-1 text-xs text-zinc-400">Thành phố: Việt Nam • SĐT: <a href="#lien-he" onclick="openContactTeamModal();return false;" class="font-semibold text-emerald-400 hover:underline">Liên hệ qua biểu mẫu</a></p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-zinc-800 bg-[#18181b] p-4 text-xs text-zinc-300 space-y-1.5">
+          <div class="flex items-center gap-2 font-semibold text-orange-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call h-4 w-4"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+            <span>Hotline: Liên hệ qua biểu mẫu</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="at-sign" aria-hidden="true" class="lucide lucide-at-sign h-4 w-4 text-zinc-500"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>
+            <span>Email: Liên hệ qua biểu mẫu</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="globe" aria-hidden="true" class="lucide lucide-globe h-4 w-4 text-zinc-500"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            <span>Website: Platinumsupplements.asia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="border-t border-zinc-800/90 bg-[#0c0c0f]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-2">
+          <a href="#top" class="inline-flex items-center gap-2.5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="dumbbell" aria-hidden="true" class="lucide lucide-dumbbell h-4 w-4 stroke-[2.3]"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"></path><path d="m2.5 21.5 1.4-1.4"></path><path d="m20.1 3.9 1.4-1.4"></path><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"></path><path d="m9.6 14.4 4.8-4.8"></path></svg>
+            </div>
+            <div class="flex items-baseline leading-none select-none">
+              <span class="text-xl font-black tracking-tight text-white">Platinum</span>
+              <span class="ml-1.5 text-[13.5px] font-semibold tracking-tight text-orange-500">supplements</span>
+            </div>
+          </a>
+          <p class="mt-4 max-w-md text-xs sm:text-sm leading-relaxed text-zinc-400">
+            Nhà phân phối supplement thể hình chính hãng hàng đầu tại <strong>Platinumsupplements.asia</strong>.
+            Đồng hành cùng bạn trên hành trình chinh phục vóc dáng với cam kết minh bạch hóa đơn &amp; giao hàng nhanh nội thành 4h.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <button onclick="openContactTeamModal()" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-[#141418] text-zinc-300 transition hover:border-orange-500 hover:text-orange-400" title="Gửi email hỗ trợ">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-4 w-4"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+            </button>
+            <button onclick="openChatbot(true)" class="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-[#141418] text-zinc-300 transition hover:border-orange-500 hover:text-orange-400" title="Chat trực tuyến">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle h-4 w-4"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white">Hỗ trợ khách hàng</h4>
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li><button onclick="showInfoModal('Chính sách đổi trả', 'Đổi trả miễn phí trong 7 ngày nếu sản phẩm lỗi từ nhà sản xuất, sai mẫu hoặc hư hại trong quá trình vận chuyển. Vui lòng giữ nguyên tem niêm phong và hóa đơn từ Platinumsupplements.asia.')" class="hover:text-orange-400 transition">Chính sách đổi trả</button></li>
+            <li><button onclick="showInfoModal('Chính sách giao hàng', 'Giao hàng nhanh nội thành 4h từ hệ thống kho Platinum Supplements. Các tỉnh thành khác giao từ 2-4 ngày làm việc. Được kiểm tra hàng trước khi thanh toán.')" class="hover:text-orange-400 transition">Chính sách giao hàng</button></li>
+            <li><button onclick="showInfoModal('Hướng dẫn thanh toán', 'Hỗ trợ Chuyển khoản Ngân hàng QR Code, Số tài khoản ngân hàng, Thẻ tín dụng/ghi nợ quốc tế và PayPal chính thức (Liên hệ qua biểu mẫu / Liên hệ qua biểu mẫu) với tỷ giá USD tự động cập nhật mỗi 60 giây.')" class="hover:text-orange-400 transition">Hướng dẫn thanh toán</button></li>
+            <li><a href="#uu-dai" class="hover:text-orange-400 transition">Chương trình khuyến mãi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white">Liên hệ</h4>
+          <ul id="footerContactList" class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-400">
+        <li class="flex items-start gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-orange-500"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Liên hệ qua biểu mẫu</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" aria-hidden="true" class="lucide lucide-phone h-4 w-4 shrink-0 text-orange-500"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+          <span>Hotline: Liên hệ qua biểu mẫu</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail h-4 w-4 shrink-0 text-orange-500"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+          <span>Liên hệ qua biểu mẫu</span>
+        </li>
+      </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-zinc-900 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <p>© 2026 Platinum Supplements — Platinumsupplements.asia. All rights reserved.</p>
+        <p>Hotline: Liên hệ qua biểu mẫu • Email: Liên hệ qua biểu mẫu</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. CHATBOT TƯ VẤN TRỰC TUYẾN ==================== -->
+  <div id="chatbotContainer" class="fixed bottom-5 right-5 z-40">
+    <button id="chatbotToggleBtn" onclick="openChatbot(true)" class="btn-ember-glow flex items-center gap-2.5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3 text-xs sm:text-sm font-bold text-white transition hover:scale-105">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" aria-hidden="true" class="lucide lucide-bot h-5 w-5"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+      <span>Chat Platinum AI</span>
+    </button>
+
+    <div id="chatbotWindow" class="hidden w-[92vw] max-w-sm overflow-hidden rounded-2xl border border-zinc-800 bg-[#111114] shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between border-b border-zinc-800 bg-[#18181b] px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/20 text-orange-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" aria-hidden="true" class="lucide lucide-bot h-4 w-4"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Trợ lý Platinum Supplements</p>
+            <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Hỗ trợ 24/7 • Giao nhanh 4h
+            </p>
+          </div>
+        </div>
+        <button onclick="openChatbot(false)" class="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x h-4 w-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 border-b border-zinc-800/80 bg-[#141418] px-3 py-2">
+        <button onclick="sendQuickChat('Tư vấn Whey tăng cơ &amp; giảm mỡ')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">Whey tăng cơ</button>
+        <button onclick="sendQuickChat('Giao hàng nội thành 4h thế nào?')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">Giao nhanh 4h</button>
+        <button onclick="sendQuickChat('Thanh toán PayPal &amp; QR ngân hàng')" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300 hover:border-orange-500 hover:text-orange-300">PayPal &amp; QR</button>
+      </div>
+
+      <div id="chatbotMessages" class="h-72 space-y-3 overflow-y-auto p-3.5 text-xs">
+          <div class="flex justify-start">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed border border-zinc-800 bg-[#18181b] text-zinc-200">Xin chào! Tôi là trợ lý ảo của <strong>Platinum Supplements</strong> (Platinumsupplements.asia). Bạn cần tư vấn Whey, Mass, BCAA, giao nhanh 4h hay thanh toán PayPal / QR ngân hàng?</div>
+          </div>
+        </div>
+
+      <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 border-t border-zinc-800 bg-[#18181b] p-2.5">
+        <input id="chatbotInput" type="text" required="" placeholder="Nhập câu hỏi cho Platinum..." class="flex-1 rounded-xl border border-zinc-700 bg-[#111114] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:border-orange-500 focus:outline-none">
+        <button type="submit" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white transition hover:bg-orange-600">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send h-4 w-4"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHUNG ==================== -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 items-center justify-center bg-black/80 p-3 sm:p-5 backdrop-blur-sm overflow-y-auto hidden">
+    <div id="modalDialog" class="relative my-auto w-full max-w-4xl rounded-3xl border border-zinc-800 bg-[#111114] shadow-2xl overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between border-b border-zinc-800 bg-[#18181b] px-5 py-4">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-white">Bảng Quản trị — Platinum Supplements (Chủ sở hữu)</h3>
+        <button onclick="closeModal()" class="rounded-xl border border-zinc-700/70 bg-zinc-900 p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x h-5 w-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="max-h-[82vh] overflow-y-auto p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nổi góc trên phải -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ==================== DỮ LIỆU CHÍNH THỨC ĐƯỢC GHI TRỰC TIẾP VÀO MÃ NGUỒN (ONLINE & OFFLINE) ==================== -->
+  <script id="PLATINUM_OFFICIAL_EMBEDDED_STATE" type="application/json">{"products": [{"id": "prod-bcaa", "name": "ON Whey Protein Gold Standard", "brand": "OPTINUM NUTRITION", "category": "Whey Protein", "rating": 4.9, "badge": "0", "image": "/assets/43c478be17642bf2bebd.jpg", "images": ["/assets/43c478be17642bf2bebd.jpg", "/assets/1de2c4571d5a3705e260.jpg", "/assets/a7e3ba23ade37512c8bf.jpg", "/assets/dc1a93a39a957e92d3cc.jpg", "/assets/5d1cdba4793a92d0f3b9.jpg", "/assets/09c448a0bdd55b16b319.jpg", "/assets/0d0c93564dc345abee87.jpg", "/assets/76c4ec9f511c1e047678.jpg", "/assets/d2d8a69fa9acb610e3ad.jpg"], "flavors": [{"id": "flv-bcaa-fruit", "name": "Double Chocolate", "image": "/assets/43c478be17642bf2bebd.jpg"}], "description": "Sản phẩm chính hãng Platinum Supplements.", "variants": [{"id": "v-bcaa-30", "size": "2lbs (909g)", "sellingPrice": 1300000, "image": "", "flavorPrices": {}, "flavorImages": {}}, {"id": "v-bcaa-60", "size": "5lbs ( 2.2kg)", "sellingPrice": 2800000, "image": "", "flavorPrices": {}, "flavorImages": {}}]}, {"id": "prod-isolate", "name": "ON Micronized Creatine", "brand": "OPTINUM NUTRITION", "category": "Creatine", "rating": 4.9, "badge": "", "image": "/assets/3946e38be9c757d30526.jpg", "images": ["/assets/3946e38be9c757d30526.jpg"], "flavors": [{"id": "flv-iso-choco", "name": "Micronized Creatine", "image": ""}], "description": "Sản phẩm chính hãng Platinum Supplements.", "variants": [{"id": "v-iso-4", "size": "300g", "sellingPrice": 690000, "image": "", "flavorPrices": {}, "flavorImages": {}}]}, {"id": "prod-gold", "name": "Whey Protein Gold Standard 100%", "brand": "OPTIMUM NUTRITION", "category": "Whey Protein", "rating": 4.9, "badge": "0", "image": "/assets/af0f6e3f73c74bd95bcd.jpg", "images": ["/assets/af0f6e3f73c74bd95bcd.jpg", "/assets/c7ccc3bb53bcbdb0e290.jpg"], "flavors": [{"id": "flv-gold-double", "name": "Double Rich Chocolate", "image": "/assets/af0f6e3f73c74bd95bcd.jpg"}, {"id": "flv-1797229956774-37u", "name": "Cookies & Cream", "image": ""}, {"id": "flv-1797229964794-6z0", "name": "Vanilla", "image": ""}, {"id": "flv-1797229969508-vml", "name": "Strawberry", "image": ""}], "description": "Sản phẩm chính hãng Platinum Supplements.", "variants": [{"id": "v-gold-2", "size": "2 lbs (909g) BLACK", "sellingPrice": 1200000, "image": "", "flavorPrices": {}, "flavorImages": {}}, {"id": "v-gold-5", "size": "5 lbs (2.27kg) WHITE", "sellingPrice": 2800000, "image": "", "flavorPrices": {}, "flavorImages": {}}]}, {"id": "prod-1797230589763", "name": "Protein Shaker", "brand": "PLATINUM", "category": "Whey Protein", "rating": 4.9, "badge": "", "image": "/assets/792233df7db60ffc98bc.jpg", "images": ["/assets/792233df7db60ffc98bc.jpg"], "flavors": [{"id": "flv-1797230589763", "name": "Đen", "image": "/assets/792233df7db60ffc98bc.jpg"}, {"id": "flv-1797230616502-5yu", "name": "Trắng", "image": "/assets/792233df7db60ffc98bc.jpg"}], "description": "Sản phẩm chính hãng Platinum Supplements.", "variants": [{"id": "v-1797230589763", "size": "700ml", "sellingPrice": 130000, "image": "", "flavorPrices": {}, "flavorImages": {}}]}], "promos": [{"id": "promo-1797230473437", "promoType": "shop", "code": "KHAITRUONG", "ownerName": "Platinum", "discountPercent": 30, "discountAmount": 0, "applicableProductIds": ["prod-bcaa", "prod-isolate", "prod-gold"], "active": true}, {"id": "promo-1797230506608", "promoType": "seller", "code": "TAM", "ownerName": "Đối tác", "discountPercent": 0, "discountAmount": 50000, "applicableProductIds": ["prod-bcaa", "prod-isolate", "prod-gold"], "active": true}, {"id": "promo-1797230558981", "promoType": "seller", "code": "VOHIEN", "ownerName": "Đối tác", "discountPercent": 0, "discountAmount": 50000, "applicableProductIds": ["prod-bcaa", "prod-isolate", "prod-gold"], "active": true}], "members": [], "paymentSettings": {}, "addresses": [], "orders": [], "messages": [], "cart": [], "usdRate": 26076, "lastRateUpdate": "13:51:38", "lastSyncedAt": "2026-12-14T06:51:38.761Z", "permanentCodeVersion": 1, "lastSyncedBy": "Liên hệ qua biểu mẫu", "codeAuditLog": []}</script>
+
+  <!-- ==================== MÃ JAVASCRIPT CHÍNH CỦA ỨNG DỤNG ==================== -->
+  
+
