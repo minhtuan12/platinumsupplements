@@ -14,6 +14,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@playwright/mcp": "^0.0.87",
     "lucide": "1.91.0",
     "playwright": "1.58.2",
     "tailwindcss": "3.4.17"

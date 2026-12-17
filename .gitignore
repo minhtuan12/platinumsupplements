@@ -15,3 +15,7 @@ private-*/
 AGENTS.md
 check.cjs
 *-check.cjs
+
+.superpowers/
+playwright-report/
+test-results/
