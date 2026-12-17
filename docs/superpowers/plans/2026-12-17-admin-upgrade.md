@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js App Router, React, Supabase adapter, Cloudinary upload hiện có, Node test runner và Playwright.
 
-**Spec:** `docs/superpowers/specs/2026-12-17-admin-functional-description.md`
+**Spec:** Chỉ mục `docs/superpowers/specs/2026-12-17-admin-functional-description.md`; FD theo route tại `docs/superpowers/specs/admin-routes/`.
 
 ## Global Constraints
 - Không xóa dữ liệu có sẵn; không reset seed, DROP hay TRUNCATE.
