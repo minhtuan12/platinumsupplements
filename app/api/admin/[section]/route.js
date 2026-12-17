@@ -1,10 +1,11 @@
+import {normalizeCatalog,validateCatalog} from '../../../../lib/catalog-model';
 import {channelFor,loadAdminSection,loadState} from '../../../../lib/state';
 import {writeRecord} from '../../../../lib/storage';
 import {sessionUser,requireOrigin,bodyJson,json,failure,hashPassword,OWNER_EMAILS,saveAccount,accountFor,userRole} from '../../../../lib/auth';
 
 export const runtime='nodejs';
-const SECTIONS=['overview','products','orders','members','promos','messages','settings'];
-const FIELD={products:'products',orders:'orders',members:'members',promos:'promos',messages:'messages',settings:'paymentSettings'};
+const SECTIONS=['overview','products','orders','members','promos','messages','settings','media','categories'];
+const FIELD={products:'products',orders:'orders',members:'members',promos:'promos',messages:'messages',settings:'paymentSettings',media:'media',categories:'categories'};
 function allowed(user,section){
  if(user.role==='staff')return section==='messages';
  if(user.role==='admin')return section!=='settings'&&SECTIONS.includes(section);
@@ -32,7 +33,7 @@ export async function GET(request,{params}){try{
   const owner=loaded.config.members?.find(m=>OWNER_EMAILS.includes(m.email?.toLowerCase()));
   if(owner&&owner.role!=='Quản trị viên'){
    const members=loaded.data.map(m=>m.id===owner.id?{...m,role:'Quản trị viên'}:m);
-   const next={...loaded.config,members,lastSyncedAt:new Date().toISOString()};
+   let next={...loaded.config,members,lastSyncedAt:new Date().toISOString()};
    await writeRecord(`${channel}/config.json`,next,loaded.etag);
    loaded=await loadAdminSection(channel,section);
   }
@@ -51,8 +52,13 @@ export async function POST(request,{params}){try{
  if((revision||null)!==(loaded.etag||null))return json({error:'Dữ liệu đã thay đổi ở phiên khác. Hãy tải lại trước khi lưu.'},409);
  const field=FIELD[section];
  if(section==='settings'?!data||typeof data!=='object'||Array.isArray(data):!Array.isArray(data))return json({error:'Dữ liệu không hợp lệ.'},400);
- const next={...loaded.config,[field]:data,lastSyncedAt:new Date().toISOString(),lastSyncedBy:user.email};
+ let next={...loaded.config,[field]:data,lastSyncedAt:new Date().toISOString(),lastSyncedBy:user.email};
  if(section==='products'&&!data.every(p=>typeof p.name==='string'&&Array.isArray(p.variants)&&p.variants.every(v=>Number.isFinite(Number(v.sellingPrice))&&Number(v.sellingPrice)>=0)))return json({error:'Sản phẩm hoặc giá không hợp lệ.'},400);
+ if(['products','media','categories'].includes(section)){
+  if((loaded.config[field]||[]).some(old=>!data.some(item=>item.id===old.id)))return json({error:'Không được xóa record; hãy dùng xóa mềm.'},400);
+  if(section==='media'&&data.some(item=>{const old=loaded.config.media.find(x=>x.id===item.id);return old&&old.number!==item.number;}))return json({error:'Số ảnh không được thay đổi.'},400);
+  next=normalizeCatalog(next);const errors=validateCatalog(next);if(errors.length)return json({error:errors.join(' ')},400);
+ }
  if(section==='members'){
   const oldMembers=loaded.data,emails=new Set();
   if(user.role==='staff')return json({error:'Bạn không có quyền chỉnh sửa thành viên.'},403);
