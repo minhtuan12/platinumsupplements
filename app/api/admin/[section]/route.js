@@ -1,4 +1,4 @@
-import {normalizeCatalog,validateCatalog} from '../../../../lib/catalog-model';
+import {normalizeCatalog,validateCatalog,validateCatalogShape,validateMediaNumbers} from '../../../../lib/catalog-model';
 import {channelFor,loadAdminSection,loadState} from '../../../../lib/state';
 import {writeRecord} from '../../../../lib/storage';
 import {sessionUser,requireOrigin,bodyJson,json,failure,hashPassword,OWNER_EMAILS,saveAccount,accountFor,userRole} from '../../../../lib/auth';
@@ -53,10 +53,11 @@ export async function POST(request,{params}){try{
  const field=FIELD[section];
  if(section==='settings'?!data||typeof data!=='object'||Array.isArray(data):!Array.isArray(data))return json({error:'Dữ liệu không hợp lệ.'},400);
  let next={...loaded.config,[field]:data,lastSyncedAt:new Date().toISOString(),lastSyncedBy:user.email};
+ if(['products','media','categories'].includes(section)&&validateCatalogShape(next).length)return json({error:'Dữ liệu catalog không hợp lệ.'},400);
  if(section==='products'&&!data.every(p=>typeof p.name==='string'&&Array.isArray(p.variants)&&p.variants.every(v=>Number.isFinite(Number(v.sellingPrice))&&Number(v.sellingPrice)>=0)))return json({error:'Sản phẩm hoặc giá không hợp lệ.'},400);
  if(['products','media','categories'].includes(section)){
   if((loaded.config[field]||[]).some(old=>!data.some(item=>item.id===old.id)))return json({error:'Không được xóa record; hãy dùng xóa mềm.'},400);
-  if(section==='media'&&data.some(item=>{const old=loaded.config.media.find(x=>x.id===item.id);return old&&old.number!==item.number;}))return json({error:'Số ảnh không được thay đổi.'},400);
+  if(section==='media'&&!validateMediaNumbers(loaded.config.media,data))return json({error:'Số ảnh không được thay đổi.'},400);
   next=normalizeCatalog(next);const errors=validateCatalog(next);if(errors.length)return json({error:errors.join(' ')},400);
  }
  if(section==='members'){
