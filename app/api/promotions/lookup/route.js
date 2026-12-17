@@ -1,0 +1,3 @@
+import {channelFor,loadState} from '../../../../lib/state';
+import {requireOrigin,bodyJson,json,failure,rateLimit} from '../../../../lib/auth';
+export async function POST(request){try{requireOrigin(request);await rateLimit(request,'promo-lookup',60);const {code}=await bodyJson(request,1000);if(typeof code!=='string'||code.length>80)return json({error:'Mã không hợp lệ.'},400);const {state}=await loadState(channelFor(request));const p=state.promos.find(p=>p.active&&!p.deletedAt&&p.code.trim().toUpperCase()===code.trim().toUpperCase());return json({promo:p?{code:p.code,active:true,discountPercent:p.discountPercent,discountAmount:p.discountAmount,applicableProductIds:p.applicableProductIds}:null});}catch(e){return failure(e);}}

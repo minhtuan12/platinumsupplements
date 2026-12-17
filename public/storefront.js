@@ -699,7 +699,7 @@
         variant.flavorPrices &&
         variant.flavorPrices[flavor.id] !== undefined &&
         variant.flavorPrices[flavor.id] !== '' &&
-        Number(variant.flavorPrices[flavor.id]) > 0
+        variant.flavorPrices[flavor.id] !== null && Number(variant.flavorPrices[flavor.id]) >= 0
           ? Number(variant.flavorPrices[flavor.id])
           : Number(variant.sellingPrice || 0);
 
@@ -709,7 +709,9 @@
         variant.image ||
         product.image;
 
-      return { variant, flavor, price: comboPrice, image: comboImage };
+      const attributes=(product.attributeGroups||[]).map(group=>{const selected=document.getElementById(`aselect-${product.id}-${group.id}`)?.value;const value=group.values.find(v=>v.id===selected)||group.values[0];return value?{groupId:group.id,groupName:group.name,valueId:value.id,valueName:value.name,image:value.image}:null;}).filter(Boolean);
+      const image=variant.flavorImages?.[flavor.id]||attributes.find(a=>a.image)?.image||comboImage;
+      return { variant, flavor, attributes, price: comboPrice, image };
     }
 
     function getMinSellingPrice(product) {
@@ -850,6 +852,8 @@
                   </div>
 
                   <div class="mt-3 space-y-2.5">
+                    ${(product.attributeGroups||[]).map(group=>`<div><label class="mb-1 block text-[11px] font-medium text-zinc-400" for="aselect-${escapeAttr(product.id)}-${escapeAttr(group.id)}">${escapeHtml(group.name)}</label><select id="aselect-${escapeAttr(product.id)}-${escapeAttr(group.id)}" onchange="updateCardSelection('${product.id}')" class="w-full rounded-xl border border-zinc-800 bg-[#18181b] px-3 py-2 text-xs text-zinc-100">${group.values.map(value=>`<option value="${escapeAttr(value.id)}">${escapeHtml(value.name)}</option>`).join('')}</select></div>`).join('')}
+
                     <div>
                       <label for="fselect-${product.id}" class="mb-1 block text-[11px] font-medium text-zinc-400">Chọn hương vị:</label>
                       <select
@@ -997,6 +1001,7 @@
         variantId: selection.variant.id,
         flavorId: selection.flavor.id,
         flavor: selection.flavor.name,
+        attributes: selection.attributes,
         name: product.name,
         size: selection.variant.size,
         price: Number(selection.price),
@@ -1011,7 +1016,7 @@
         (c) =>
           c.productId === item.productId &&
           c.variantId === item.variantId &&
-          (c.flavorId || '') === (item.flavorId || '')
+          (c.flavorId || '') === (item.flavorId || '') && JSON.stringify(c.attributes||[]) === JSON.stringify(item.attributes||[])
       );
       if (existing) {
         existing.qty += item.qty || 1;
@@ -1254,6 +1259,7 @@
           variantId: selection.variant.id,
           flavorId: selection.flavor.id,
           flavor: selection.flavor.name,
+        attributes: selection.attributes,
           name: product.name,
           size: selection.variant.size,
           price: Number(selection.price),
@@ -1442,7 +1448,14 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    function recalculateCheckout() {
+    const enteredPromotions = new Map();
+    async function lookupEnteredPromotion(code) {
+      const known=appState.promos.find(p=>p.active&&p.code.trim().toUpperCase()===code);
+      if(known)return known;
+      if(!enteredPromotions.has(code))enteredPromotions.set(code,serverRequest('/api/promotions/lookup',{method:'POST',body:JSON.stringify({code})}).then(r=>r.promo).catch(()=>{enteredPromotions.delete(code);return null;}));
+      return enteredPromotions.get(code);
+    }
+    async function recalculateCheckout() {
       const items = window.__checkoutItems || [];
       let subtotal = items.reduce((sum, it) => sum + Number(it.price) * Number(it.qty), 0);
       const rawCode = (document.getElementById('checkoutPromoInput')?.value || '').trim().toUpperCase();
@@ -1450,9 +1463,8 @@
 
       let discount = 0;
       if (rawCode) {
-        const promo = appState.promos.find(
-          (p) => p.active && p.code.trim().toUpperCase() === rawCode
-        );
+        const promo = await lookupEnteredPromotion(rawCode);
+        if((document.getElementById('checkoutPromoInput')?.value||'').trim().toUpperCase()!==rawCode)return;
         if (!promo) {
           if (feedback) {
             feedback.className = 'mt-2 text-xs font-medium text-rose-400';
@@ -1461,9 +1473,7 @@
         } else {
           const applicableSubtotal = items.reduce((sum, it) => {
             const allowed =
-              !promo.applicableProductIds ||
-              promo.applicableProductIds.length === 0 ||
-              promo.applicableProductIds.includes(it.productId);
+              (promo.applicableProductIds || []).includes(it.productId);
             return allowed ? sum + Number(it.price) * Number(it.qty) : sum;
           }, 0);
 
@@ -1683,13 +1693,11 @@
       let promoType = '';
 
       if (rawCode) {
-        const promo = appState.promos.find((p) => p.active && p.code.trim().toUpperCase() === rawCode);
+        const promo = await lookupEnteredPromotion(rawCode);
         if (promo) {
           const applicableSubtotal = items.reduce((sum, it) => {
             const allowed =
-              !promo.applicableProductIds ||
-              promo.applicableProductIds.length === 0 ||
-              promo.applicableProductIds.includes(it.productId);
+              (promo.applicableProductIds || []).includes(it.productId);
             return allowed ? sum + Number(it.price) * Number(it.qty) : sum;
           }, 0);
           if (applicableSubtotal > 0) {
@@ -1729,7 +1737,7 @@
         shippingAddress: buyerAddress,
         deliveryType,
         paymentMethod,
-        promoCode: appliedCode,
+        promoCode: rawCode,
         promoOwner,
         promoType,
         subtotal,
