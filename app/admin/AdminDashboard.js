@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './admin.css';
+import {Categories, Media} from './CatalogManagers';
 
 const tabs = [
   ['overview', 'Tổng quan'],
@@ -12,6 +13,8 @@ const tabs = [
   ['promos', 'Khuyến mãi'],
   ['messages', 'Hộp thư'],
   ['settings', 'Thanh toán'],
+  ['categories', 'Danh mục'],
+  ['media', 'Thư viện ảnh'],
 ];
 
 function api(path, options = {}) {
@@ -72,6 +75,7 @@ export default function AdminDashboard({ initialTab = 'overview' }) {
       const admin = await api(`/api/admin/${section}`);
       setState(current => ({ ...(current || {}), ...(section === 'overview' ? { overview: admin.data } : { [section === 'settings' ? 'paymentSettings' : section]: admin.data }) }));
       setRevision(admin.revision || null);
+      if(section==='categories'){const products=await api('/api/admin/products');setState(current=>({...current,products:products.data}));}
     } catch (e) { setError(e.message); }
     finally { setLoading(false); }
   };
@@ -118,6 +122,8 @@ export default function AdminDashboard({ initialTab = 'overview' }) {
     <aside className="admin-sidebar"><div className="admin-brand"><span className="admin-mark">P</span><span>Platinum <b>admin</b></span></div><div className="admin-nav-label">WORKSPACE</div><nav>{tabs.map(([id, label]) => <button key={id} className={tab === id ? 'active' : ''} onClick={() => navigate(id)}><span>{tabs.findIndex(t => t[0] === id) + 1}.</span>{label}</button>)}</nav><div className="admin-sidebar-footer"><div className="admin-user-mini"><span>{(user.name || 'A').slice(0, 1)}</span><div><strong>{user.name || user.email}</strong><small>{user.role}</small></div></div><button className="admin-logout" onClick={logout}><Icon name="logout" />Đăng xuất</button></div></aside>
     <section className="admin-main"><header className="admin-topbar"><div><p className="admin-eyebrow">CONTROL ROOM / {currentLabel?.toUpperCase()}</p><h1>{currentLabel}</h1></div><div className="admin-top-actions"><a href="/" className="admin-link">Xem cửa hàng ↗</a><button className="admin-icon-button" onClick={() => load(tab)} aria-label="Tải lại dữ liệu">↻</button></div></header>{error && <div className="admin-error admin-banner">{error}</div>}{notice && <div className="admin-notice">{notice}</div>}
       {tab === 'overview' && <Overview orders={orders} products={Array(overview.productCount||0)} members={Array(overview.memberCount||0)} revenue={revenue} pendingCount={overview.pendingCount} orderCount={overview.orderCount} setTab={navigate} />}
+      {tab === 'categories' && <Categories state={state||{}} save={save} busy={busy} />}
+      {tab === 'media' && <Media state={state||{}} save={save} busy={busy} />}
       {tab === 'products' && <Products state={state} patch={patch} save={save} busy={busy} />}
       {tab === 'orders' && <Orders orders={filteredOrders} query={query} setQuery={setQuery} patch={patch} state={state} save={save} busy={busy} />}
       {tab === 'members' && <Members state={state} patch={patch} save={save} busy={busy} user={user} />}
