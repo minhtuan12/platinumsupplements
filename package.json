@@ -7,7 +7,7 @@
     "build": "tailwindcss -i styles/input.css -o styles/tailwind.css --minify && next build",
     "start": "next start --hostname 0.0.0.0",
     "test:unit": "node --test tests/*.test.mjs",
-    "test:unit:coverage": "c8 --reporter=text --reporter=lcov --include=lib/catalog-model.js --include=lib/promotions.js --lines=95 --functions=95 --branches=95 npm run test:unit"
+    "test:unit:coverage": "c8 --check-coverage --reporter=text --reporter=lcov --include=lib/catalog-model.js --include=lib/promotions.js --lines=96 --functions=96 --branches=96 npm run test:unit"
   },
   "dependencies": {
     "next": "16.5.1",
